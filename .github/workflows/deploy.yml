@@ -1,4 +1,4 @@
-name: Deploy Podinfo to AKS
+name: Deploy podinfo-aldo to AKS
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-podinfo-aks
+  group: deploy-podinfo-aldo-aks
   cancel-in-progress: false
 
 jobs:
@@ -76,9 +76,9 @@ jobs:
           kubectl apply -f k8s/service.yml
 
       - name: Wait for rollout
-        run: kubectl rollout status deployment/podinfo --namespace demo --timeout=180s
+        run: kubectl rollout status deployment/podinfo-aldo --namespace demo-aldo --timeout=180s
 
       - name: Show deployment status
         if: always()
         run: |
-          kubectl get deployment,pods,service -n demo
+          kubectl get deployment,pods,service -n demo-aldo
